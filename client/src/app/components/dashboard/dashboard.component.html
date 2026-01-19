@@ -1,0 +1,89 @@
+<div class="dashboard-container">
+  <h1 class="page-title">Vendor Dashboard</h1>
+
+  <div *ngIf="isLoading" class="loading">
+    <p>Loading dashboard data...</p>
+  </div>
+
+  <div *ngIf="errorMessage && !isLoading" class="error-message card">
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="!isLoading && !errorMessage">
+    <div class="kpi-grid">
+      <app-kpi-card title="Total Quotations" [value]="totalQuotations" icon="clipboard"
+        (cardClick)="scrollTo('quotations-table')"></app-kpi-card>
+
+      <app-kpi-card title="Purchase Orders" [value]="totalPurchaseOrders" icon="box"
+        (cardClick)="scrollTo('purchase-orders-table')"></app-kpi-card>
+
+      <app-kpi-card title="Goods Receipts" [value]="totalGoodsReceipts" icon="truck"
+        (cardClick)="scrollTo('goods-receipts-table')"></app-kpi-card>
+
+    </div>
+
+    <!-- ===========================
+         QUOTATIONS TABLE (ZST_VP_RFQ_789)
+         =========================== -->
+    <div id="quotations-table" class="card" *ngIf="quotationData.length > 0">
+      <h2>Recent Quotations</h2>
+      <div class="table-wrapper">
+        <app-data-table [data]="quotationData" [columns]="[
+            { field: 'VENDOR_ID', header: 'Vendor No.' },
+            { field: 'EBELN', header: 'Purchase Doc No.' },
+            { field: 'EBELP', header: 'Item No.' },
+            { field: 'MATNR', header: 'Material' },
+            { field: 'MENGE', header: 'Quantity' },
+            { field: 'MEINS', header: 'Unit' },
+            { field: 'NETWR', header: 'Net Value' },
+            { field: 'WAERS', header: 'Currency' }
+        ]"></app-data-table>
+      </div>
+    </div>
+
+    <!-- ===========================
+         PURCHASE ORDERS TABLE (ZST_VP_PURCHASEORDER_789)
+         =========================== -->
+    <div id="purchase-orders-table" class="card" *ngIf="purchaseOrderData.length > 0">
+      <h2>Purchase Orders</h2>
+      <div class="table-wrapper">
+        <app-data-table [data]="purchaseOrderData" [columns]="[
+            { field: 'VENDOR_ID', header: 'Vendor No.' },
+            { field: 'EBELN', header: 'PO No.' },
+            { field: 'EBELP', header: 'Item No.' },
+            { field: 'MATNR', header: 'Material' },
+            { field: 'MENGE', header: 'Quantity' },
+            { field: 'MEINS', header: 'Unit' },
+            { field: 'EILDT', header: 'Delivery Date' },
+            { field: 'NETWR', header: 'Net Value' },
+            { field: 'WAERS', header: 'Currency' }
+        ]"></app-data-table>
+      </div>
+    </div>
+
+    <!-- ===========================
+         GOODS RECEIPTS TABLE (ZST_VP_GR_789)
+         =========================== -->
+    <div id="goods-receipts-table" class="card" *ngIf="goodsReceiptData.length > 0">
+      <h2>Goods Receipts</h2>
+      <div class="table-wrapper">
+        <app-data-table [data]="goodsReceiptData" [columns]="[
+            { field: 'MBLNR', header: 'GR Doc No.' },
+            { field: 'MJAHR', header: 'Year' },
+            { field: 'BUDAT', header: 'Posting Date' },
+            { field: 'BLDAT', header: 'Document Date' },
+            { field: 'BLART', header: 'Doc Type' },
+            { field: 'USNAM', header: 'User' },
+            { field: 'ZEILE', header: 'Item No.' },
+            { field: 'EBELN', header: 'PO Number' },
+            { field: 'EBELP', header: 'PO Item' },
+            { field: 'BWART', header: 'Movement Type' },
+            { field: 'MENGE', header: 'Quantity' },
+            { field: 'MEINS', header: 'Unit' },
+            { field: 'WERKS', header: 'Plant' },
+            { field: 'LGORT', header: 'Storage Loc.' },
+            { field: 'MATNR', header: 'Material' },
+            { field: 'LIFNR', header: 'Vendor No.' }
+        ]"></app-data-table>
+      </div>
+    </div>

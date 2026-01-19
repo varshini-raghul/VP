@@ -1,0 +1,104 @@
+<!-- <div class="invoice-list">
+
+  <table class="data-table" *ngIf="invoices && invoices.length; else noInvoices">
+    <thead>
+      <tr>
+        <th>Invoice No.</th>
+        <th>Posting Date</th>
+        <th>Amount</th>
+        <th>Currency</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let inv of invoices">
+        <td>{{ inv.BELNR }}</td>
+        <td>{{ inv.BUDAT }}</td>
+        <td>{{ inv.WRBTR }}</td>
+        <td>{{ inv.WAERS }}</td>
+
+        <td>
+          <button class="download-btn" (click)="downloadInvoice(inv)">
+            ⬇ Download PDF
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <ng-template #noInvoices>
+    <div class="no-data">No invoices available</div>
+  </ng-template>
+
+</div> -->
+
+
+
+
+
+<div class="invoice-list">
+
+  <table class="data-table" *ngIf="invoices && invoices.length > 0; else noInvoices">
+    <thead>
+      <tr>
+        <th>Document No.</th>
+        <th>Posting Date</th>
+        <th>Amount</th>
+        <th>Currency</th>
+        <th>Time</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let inv of invoices">
+        <td>{{ inv.documentNumber }}</td>
+        <td>{{ inv.postingDate }}</td>
+        <td>{{ inv.amount }}</td>
+        <td>{{ inv.currency }}</td>
+        <td>{{ inv.timeOfEntry }}</td>
+
+        <td>
+          <button class="download-btn" (click)="onDownloadClick(inv)">
+            ⬇ Download PDF
+          </button>
+        </td>
+      </tr>
+    </tbody>
+
+  </table>
+
+  <ng-template #noInvoices>
+    <div class="no-data">No invoices available</div>
+  </ng-template>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

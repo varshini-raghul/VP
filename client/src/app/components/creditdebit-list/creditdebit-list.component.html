@@ -1,0 +1,10 @@
+<app-data-table
+  [data]="memos"
+  [columns]="[
+    { field: 'memoNumber', header: 'Memo Number' },
+    { field: 'postingDate', header: 'Memo Date' },
+    { field: 'lineItem', header: 'Line Item' },
+    { field: 'amount', header: 'Amount' },
+    { field: 'currency', header: 'Currency' }
+  ]"
+></app-data-table>
